@@ -264,14 +264,32 @@
       line-height: 1.1;
     }
 
+    .preview-note {
+      min-height: 1.6em;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
     .preview-btn {
-      display: inline-block;
+      appearance: none;
+      border: none;
       padding: 10px 24px;
       border-radius: 999px;
       color: #fff;
+      font: inherit;
       font-size: 14px;
+      font-weight: 600;
       background: var(--accent);
+      box-shadow: 0 6px 14px rgba(117, 101, 184, 0.22);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease;
     }
+
+    .preview-btn:hover { transform: translateY(-2px); }
+    .preview-btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
 
     footer {
       margin-top: 30px;
@@ -344,15 +362,36 @@
             <a class="cta" href="https://eva01017.github.io/hello-web/" target="_blank" rel="noopener">打开我的第一个网页应用</a>
           </div>
         </div>
-        <div class="preview" aria-hidden="true">
+        <div class="preview">
           <div class="preview-label">已点击次数</div>
-          <div class="preview-number">0</div>
-          <div class="preview-btn">点我加一次</div>
+          <div class="preview-number" id="preview-count">0</div>
+          <div class="preview-note" id="preview-note">点一下试试看。</div>
+          <button class="preview-btn" id="preview-button" type="button">点我加一次</button>
         </div>
       </div>
     </section>
 
     <footer>你好，我是柠檬 · GitHub Eva01017</footer>
   </main>
+  <script>
+    const notes = [
+      "很棒，你已经迈出第一步！",
+      "继续保持，每一下都算数。",
+      "小进步正在慢慢累积。",
+      "不错哦，再来一次试试？",
+      "你的节奏很好，继续！"
+    ];
+
+    let previewCount = 0;
+    const previewCountEl = document.getElementById("preview-count");
+    const previewNoteEl = document.getElementById("preview-note");
+    const previewButton = document.getElementById("preview-button");
+
+    previewButton.addEventListener("click", () => {
+      previewCount += 1;
+      previewCountEl.textContent = String(previewCount);
+      previewNoteEl.textContent = notes[(previewCount - 1) % notes.length];
+    });
+  </script>
 </body>
 </html>
