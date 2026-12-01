@@ -15,6 +15,8 @@
       --accent-deep: #7565b8;
       --accent-soft: #efebfa;
       --mint: #a9d8c8;
+      --mint-soft: #eaf6f1;
+      --peach-soft: #fdf1ea;
     }
 
     * { box-sizing: border-box; }
@@ -28,17 +30,31 @@
     }
 
     .wrap {
-      max-width: 760px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: clamp(28px, 6vw, 64px) 20px;
+      padding: clamp(24px, 5vw, 56px) 18px 40px;
     }
 
     .hero {
       text-align: center;
-      padding: clamp(36px, 8vw, 64px) clamp(20px, 5vw, 48px);
+      padding: clamp(34px, 7vw, 60px) clamp(20px, 5vw, 48px);
       background: var(--card);
       border-radius: 24px;
       box-shadow: 0 18px 50px rgba(93, 84, 130, 0.12);
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 38px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), var(--mint));
+      box-shadow: 0 10px 24px rgba(117, 101, 184, 0.22);
     }
 
     .badge {
@@ -52,46 +68,163 @@
     }
 
     h1 {
-      margin: 20px 0 10px;
+      margin: 18px 0 10px;
       font-size: clamp(32px, 8vw, 52px);
       line-height: 1.25;
       letter-spacing: 1px;
     }
 
     .subtitle {
-      margin: 0;
+      margin: 0 auto;
+      max-width: 30em;
       color: var(--muted);
-      font-size: clamp(16px, 4vw, 20px);
-      line-height: 1.7;
+      font-size: clamp(15px, 3.8vw, 19px);
+      line-height: 1.8;
     }
 
     .divider {
       width: 56px;
       height: 4px;
-      margin: 30px auto;
+      margin: 28px auto;
       border-radius: 999px;
       background: var(--mint);
     }
 
-    .about {
-      max-width: 34em;
+    .intro {
+      max-width: 38em;
       margin: 0 auto;
       text-align: left;
-      font-size: clamp(16px, 4vw, 18px);
+      font-size: clamp(15px, 3.8vw, 18px);
       line-height: 2;
     }
 
-    .about p { margin: 0 0 14px; }
-    .about strong { color: var(--accent-deep); }
+    .intro p { margin: 0 0 12px; }
+    .intro strong { color: var(--accent-deep); }
 
-    .cta-wrap { margin-top: 36px; }
+    .panel {
+      margin-top: 20px;
+      padding: clamp(24px, 5vw, 38px);
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(93, 84, 130, 0.09);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #5d8f7d;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(22px, 5vw, 28px);
+      line-height: 1.4;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .hobby {
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+    }
+
+    .hobby:nth-child(2) { background: var(--peach-soft); }
+
+    .hobby-mark {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #c9bcf0);
+    }
+
+    .hobby:nth-child(2) .hobby-mark {
+      background: linear-gradient(135deg, #eaa889, var(--mint));
+    }
+
+    .hobby h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .hobby p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .goal-lead {
+      margin: 0 0 18px;
+      font-size: clamp(15px, 3.8vw, 18px);
+      line-height: 1.9;
+    }
+
+    .goal-lead strong { color: var(--accent-deep); }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--mint-soft);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .step-num {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 600;
+      background: var(--accent);
+    }
+
+    .work-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .work-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(15px, 3.8vw, 17px);
+      line-height: 1.9;
+    }
+
+    .cta-wrap { margin-top: 24px; }
 
     .cta {
       display: inline-block;
-      padding: 16px 38px;
+      padding: 16px 34px;
       border-radius: 999px;
       color: #fff;
-      font-size: clamp(16px, 4vw, 19px);
+      font-size: clamp(16px, 4vw, 18px);
       font-weight: 600;
       text-decoration: none;
       background: linear-gradient(135deg, var(--accent), var(--accent-deep));
@@ -109,31 +242,117 @@
       outline-offset: 3px;
     }
 
+    .preview {
+      padding: 20px;
+      border: 2px dashed #d9d0ef;
+      border-radius: 18px;
+      text-align: center;
+      background: #faf8fd;
+    }
+
+    .preview-label {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .preview-number {
+      margin: 6px 0 14px;
+      color: var(--accent-deep);
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .preview-btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 14px;
+      background: var(--accent);
+    }
+
     footer {
-      margin-top: 28px;
+      margin-top: 30px;
       text-align: center;
       color: var(--muted);
       font-size: 14px;
       letter-spacing: 1px;
+    }
+
+    @media (max-width: 640px) {
+      .grid, .work-inner { grid-template-columns: 1fr; }
+      .cta { display: block; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta { transition: none; }
+      .cta:hover { transform: none; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
-      <span class="badge">个人主页</span>
+      <div class="avatar" aria-hidden="true">柠</div>
+      <span class="badge">个人主页 · Eva01017</span>
       <h1>你好，我是柠檬</h1>
-      <p class="subtitle">一个正在用代码记录生活的人</p>
+      <p class="subtitle">喜欢用画笔和舞步记录生活，也喜欢用代码把想法变成现实。</p>
       <div class="divider"></div>
-      <div class="about">
-        <p>我喜欢<strong>阅读与音乐</strong>，常在书页与旋律之间找到安静的快乐。</p>
-        <p>我想用编程<strong>解决生活中的小问题</strong>，把繁琐的小事变成轻轻一点就能完成的轻松事。</p>
-      </div>
-      <div class="cta-wrap">
-        <a class="cta" href="https://eva01017.github.io/hello-web/" target="_blank" rel="noopener">打开我的第一个网页应用</a>
+      <div class="intro">
+        <p>我喜欢<strong>绘画和跳舞</strong>：画笔让我把脑海里的颜色留下来，跳舞让我把心情交给音乐。</p>
+        <p>我想用编程<strong>做出自己的小游戏</strong>，从一个小想法开始，慢慢变成大家都能打开的作品。</p>
       </div>
     </section>
-    <footer>GitHub · Eva01017</footer>
+
+    <section class="panel">
+      <span class="tag">我的喜欢</span>
+      <h2>生活里的两件小事</h2>
+      <div class="grid">
+        <article class="hobby">
+          <div class="hobby-mark" aria-hidden="true"></div>
+          <h3>绘画</h3>
+          <p>把想象画成看得见的色彩，一页一页收藏灵感。</p>
+        </article>
+        <article class="hobby">
+          <div class="hobby-mark" aria-hidden="true"></div>
+          <h3>跳舞</h3>
+          <p>跟着节奏舒展身体，让快乐变得具体又轻盈。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="tag">我的目标</span>
+      <h2>想用编程做的事</h2>
+      <p class="goal-lead">我想用编程<strong>做出自己的小游戏</strong>，把脑海里的玩法一点点写出来，变成可以分享给朋友的作品。</p>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>想一个好玩的小点子</span></li>
+        <li><span class="step-num">2</span><span>用 HTML、CSS 和 JavaScript 把它做出来</span></li>
+        <li><span class="step-num">3</span><span>让它成为大家能打开、能玩的小游戏</span></li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <span class="tag">我的作品</span>
+      <h2>我的第一个网页应用</h2>
+      <div class="work-inner">
+        <div class="work-copy">
+          <p>这是一个会记录点击次数、每次点击都送上一句鼓励的小页面。它很小，却是我把想法变成网页的第一步。</p>
+          <div class="cta-wrap">
+            <a class="cta" href="https://eva01017.github.io/hello-web/" target="_blank" rel="noopener">打开我的第一个网页应用</a>
+          </div>
+        </div>
+        <div class="preview" aria-hidden="true">
+          <div class="preview-label">已点击次数</div>
+          <div class="preview-number">0</div>
+          <div class="preview-btn">点我加一次</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>你好，我是柠檬 · GitHub Eva01017</footer>
   </main>
 </body>
 </html>
